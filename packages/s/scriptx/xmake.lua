@@ -1,0 +1,67 @@
+package("scriptx")
+    add_urls("https://github.com/xianyubb/ScriptX.git")
+    add_versions("2026.8.15", "14859436cd4425011dd74f4f3c90806e0b4a9ccc")
+
+    add_configs("backend", {default = "Lua", values = {"Lua", "QuickJs", "Python", "V8", "Kotlin"}})
+    add_includedirs(
+        "include/src/include/"
+    )
+
+    on_install(function (package)
+        local configs = {
+            backend = package:config("backend"),
+        }
+        import("package.tools.xmake").install(package, configs)
+    end)
+
+    on_load(function (package)
+        local backend = package:config("backend")
+        local version = package:version_str()
+        local deps = {}
+        if version = "2026.8.15" then
+            deps = {
+                Lua = "lua v5.5.0",
+                QuickJs = "quickjs-ng v0.13.0",
+                Python = "python 3.12.10",
+                V8 = "node v22.12.0",
+            }
+        elseif version == "2026.4.1" then
+            deps = {
+                Lua = "lua v5.5.0",
+                QuickJs = "quickjs-ng v0.13.0",
+                Python = "python 3.12.10",
+                V8 = "node v22.12.0",
+            }
+        elseif version == "2026.1.10" then
+            deps = {
+                Lua = "lua v5.4.7",
+                QuickJs = "quickjs-ng v0.11.0",
+                Python = "python 3.12.10",
+                V8 = "node v22.12.0",
+            }
+        elseif version == "2025.5.22" or version == "22184aee" or version == "775b9f5d" then
+            deps = {
+                Lua = "lua 5.4.7",
+                QuickJs = "quickjs-ng 0.8.0",
+                Python = "python 3.12.8",
+                V8 = "node v22.12.0",
+            }
+        else
+            deps = {
+                Lua = "lua 5.4.6",
+                QuickJs = "quickjs 2024.01.13",
+                Python = "python 3.10.11",
+                V8 = "node v16.16.0",
+            }
+        end
+
+        print("Using ScriptX config: backend=" .. backend)
+    
+        package:add("defines", "SCRIPTX_BACKEND=" .. backend)
+        package:add("defines", "SCRIPTX_BACKEND_TRAIT_PREFIX=../backend/" .. backend .. "/trait/Trait")
+        if (backend == "QuickJs") then
+            package:add("deps", deps[backend], {configs={libc=true}})
+        else
+            package:add("deps", deps[backend])
+        end
+    end)
