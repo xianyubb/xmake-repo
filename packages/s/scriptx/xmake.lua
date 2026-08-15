@@ -1,6 +1,6 @@
 package("scriptx")
     add_urls("https://github.com/xianyubb/ScriptX.git")
-    add_versions("2026.8.15", "14859436cd4425011dd74f4f3c90806e0b4a9ccc")
+    add_versions("2026.8.15", "f0bbbfa3533638004311a5f44f2dd494ed7c3d2e")
 
     add_configs("backend", {default = "Lua", values = {"Lua", "QuickJs", "Python", "V8", "Kotlin"}})
     add_includedirs(
